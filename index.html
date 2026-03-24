@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documental SIT Granollers — Viaje a Francia</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #ffffff; --bg2: #f5f5f3; --bg3: #eeede9;
+    --t1: #1a1a18; --t2: #5a5a56; --t3: #9a9a94;
+    --bd: rgba(0,0,0,0.10); --bd2: rgba(0,0,0,0.18);
+    --r: 8px; --rl: 12px;
+  }
+  body { font-family: system-ui,-apple-system,sans-serif; background: #f0efe9; color: var(--t1); padding: 2rem 1rem; line-height: 1.6; }
+  .page { max-width: 820px; margin: 0 auto; background: var(--bg); border-radius: 16px; padding: 2.5rem; border: 0.5px solid var(--bd2); }
+
+  .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; background: #E6F1FB; color: #185FA5; margin-bottom: 10px; letter-spacing: 0.04em; }
+  .title { font-size: 22px; font-weight: 500; margin-bottom: 4px; }
+  .sub { font-size: 14px; color: var(--t2); margin-bottom: 1.75rem; }
+
+  .meta { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 2rem; }
+  .mc { background: var(--bg2); border-radius: var(--r); padding: 10px 16px; flex: 1; min-width: 110px; }
+  .mc .lbl { font-size: 10px; color: var(--t3); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; margin-bottom: 2px; }
+  .mc .val { font-size: 13px; font-weight: 500; }
+
+  .block { border-radius: var(--rl); border: 0.5px solid var(--bd); background: var(--bg); margin-bottom: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+  .bh { display: flex; align-items: center; gap: 10px; padding: 11px 16px; border-bottom: 0.5px solid var(--bd); background: var(--bg2); flex-wrap: wrap; }
+  .btag { font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 20px; white-space: nowrap; }
+  .t1c { background: #E6F1FB; color: #185FA5; }
+  .t2c { background: #FAEEDA; color: #854F0B; }
+  .t3c { background: #FAECE7; color: #993C1D; }
+  .t4c { background: #EAF3DE; color: #3B6D11; }
+  .t5c { background: #EEEDFE; color: #534AB7; }
+  .t6c { background: #E1F5EE; color: #0F6E56; }
+  .btime { font-size: 12px; color: var(--t3); margin-left: auto; white-space: nowrap; font-weight: 500; }
+  .btitle { font-size: 13px; font-weight: 500; }
+
+  .bb { padding: 14px 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 580px) { .bb { grid-template-columns: 1fr; } }
+
+  .clbl { font-size: 10px; font-weight: 600; color: var(--t3); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 7px; }
+  .item { background: var(--bg2); border-radius: var(--r); padding: 9px 12px; margin-bottom: 6px; }
+  .item .in { font-size: 11px; font-weight: 600; color: var(--t2); margin-bottom: 3px; }
+  .item p { font-size: 13px; line-height: 1.5; }
+
+  .script { background: var(--bg2); border-radius: var(--r); padding: 13px 14px; }
+  .script .frase { font-size: 14px; line-height: 1.7; font-style: italic; }
+  .script .note { font-size: 12px; color: var(--t3); margin-top: 8px; line-height: 1.5; }
+
+  .short-tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 20px; background: #FCEBEB; color: #A32D2D; margin-top: 6px; margin-right: 4px; }
+
+  .divider { border: none; border-top: 0.5px solid var(--bd); margin: 1.75rem 0; }
+  .stitle { font-size: 13px; font-weight: 500; margin-bottom: 10px; }
+
+  .shorts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-bottom: 1.5rem; }
+  .sc { background: var(--bg2); border-radius: var(--r); padding: 11px 13px; border: 0.5px solid var(--bd); }
+  .sc .sn { font-size: 10px; font-weight: 600; color: var(--t3); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+  .sc .st { font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+  .sc p { font-size: 12px; color: var(--t2); line-height: 1.5; }
+
+  .checklist { background: var(--bg2); border-radius: var(--r); padding: 14px 16px; margin-bottom: 10px; }
+  .chtitle { font-size: 11px; font-weight: 600; color: var(--t2); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px; }
+  .chitem { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 7px; }
+  .chbox { width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--bd2); flex-shrink: 0; margin-top: 2px; background: white; }
+  .chitem p { font-size: 13px; line-height: 1.5; }
+  .moment { font-size: 11px; color: var(--t3); display: block; margin-top: 1px; }
+
+  .footer { margin-top: 2rem; padding-top: 1.25rem; border-top: 0.5px solid var(--bd); font-size: 11px; color: var(--t3); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <span class="badge">Documental YouTube + Shorts</span>
+  <div class="title">Viaje a la instalación — SIT Granollers</div>
+  <div class="sub">20–30 min · Documental de oficio · 4 personas · 2 unidades 2×1 · Noche fuera</div>
+
+  <div class="meta">
+    <div class="mc"><div class="lbl">Duración doc.</div><div class="val">20–30 min</div></div>
+    <div class="mc"><div class="lbl">Formato</div><div class="val">YouTube 16:9</div></div>
+    <div class="mc"><div class="lbl">Equipo</div><div class="val">4 personas</div></div>
+    <div class="mc"><div class="lbl">Trabajo</div><div class="val">2 unidades 2×1</div></div>
+    <div class="mc"><div class="lbl">Shorts derivados</div><div class="val">5–7 piezas</div></div>
+  </div>
+
+  <!-- BLOQUE 1 -->
+  <div class="block">
+    <div class="bh">
+      <span class="btag t1c">Bloque 1</span>
+      <span class="btitle">Apertura — el porqué del viaje</span>
+      <span class="btime">0:00 – 2:00 min</span>
+    </div>
+    <div class="bb">
+      <div>
+        <div class="clbl">Qué grabar</div>
+        <div class="item"><div class="in">Noche anterior / madrugada</div><p>Furgoneta cargada, material ordenado, el pueblo todavía oscuro. 3–4 planos breves. La luz fría lo dice todo.</p></div>
+        <div class="item"><div class="in">Flash de destino</div><p>Un plano del mapa o del GPS con el pueblo francés como destino. 2 segundos, sin explicar nada todavía.</p></div>
+        <span class="short-tag">Short potencial</span>
+      </div>
+      <div>
+        <div class="clbl">Voz en off / locución</div>
+        <div class="script">
+          <div class="frase">"Cuatro tíos, una furgoneta cargada hasta arriba y un pueblo que no sale ni en Google Maps.<br><br>El cliente necesita dos 2×1. Nosotros necesitamos llegar, instalarlo y que funcione. Así de sencillo."</div>
+          <div class="note">Tono seco y directo desde el primer segundo. Como si se lo contara a alguien en el bar.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 2 -->
+  <div class="block">
+    <div class="bh">
+      <span class="btag t2c">Bloque 2</span>
+      <span class="btitle">El viaje — carretera y equipo</span>
+      <span class="btime">2:00 – 7:00 min</span>
+    </div>
+    <div class="bb">
+      <div>
+        <div class="clbl">Qué grabar</div>
+        <div class="item"><div class="in">Interior furgoneta</div><p>Conversaciones reales, sin guión. Que alguien grabe desde el asiento de atrás. Los momentos de silencio también valen.</p></div>
+        <div class="item"><div class="in">Paisaje cambiando</div><p>Time-lapse o planos cortos desde ventana: ciudad → autopista → montaña → pueblo pequeño.</p></div>
+        <div class="item"><div class="in">Parada obligatoria</div><p>Gasolinera, café, lo que sea. Un momento humano fuera del coche. 60 segundos de material.</p></div>
+        <span class="short-tag">Short: "De Granollers a Francia en furgoneta"</span>
+      </div>
+      <div>
+        <div class="clbl">Voz en off / locución</div>
+        <div class="script">
+          <div class="frase">"Son casi tres horas de camino. Tiempo suficiente para repasar el trabajo, tomar algo y acordarte de por qué te gusta este oficio.<br><br>O para discutir quién pone la música."</div>
+          <div class="note">El viaje es el respiro antes del trabajo. No forzar entrevistas formales en el coche: capturar lo que sale solo.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 3 -->
+  <div class="block">
+    <div class="bh">
+      <span class="btag t3c">Bloque 3</span>
+      <span class="btitle">La llegada — primer contacto con el trabajo</span>
+      <span class="btime">7:00 – 11:00 min</span>
+    </div>
+    <div class="bb">
+      <div>
+        <div class="clbl">Qué grabar</div>
+        <div class="item"><div class="in">El pueblo y la casa</div><p>Planos del entorno: arquitectura distinta, altitud, paisaje. Que se entienda que esto no es una instalación normal en un piso de Granollers.</p></div>
+        <div class="item"><div class="in">Reconocimiento del espacio</div><p>Los técnicos mirando, midiendo, señalando. Conversación real sobre cómo abordar la instalación. Esto es oro documental.</p></div>
+        <div class="item"><div class="in">El reto específico</div><p>Si hay dificultad técnica — grabar el momento en que se descubre y se decide cómo resolverlo.</p></div>
+      </div>
+      <div>
+        <div class="clbl">Voz en off / locución</div>
+        <div class="script">
+          <div class="frase">"Cuando llegas a una obra nueva, los primeros diez minutos son los más importantes. Estás leyendo el espacio: dónde va cada máquina, cómo pasa el tubo, dónde no va a llegar el cable.<br><br>Aquí había una sorpresa."</div>
+          <div class="note">"Aquí había una sorpresa" — dejar la frase abierta. No explicar todavía qué era. Genera tensión narrativa sin artificio.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 4 -->
+  <div class="block">
+    <div class="bh">
+      <span class="btag t3c">Bloque 4</span>
+      <span class="btitle">La instalación — el núcleo del documental</span>
+      <span class="btime">11:00 – 20:00 min</span>
+    </div>
+    <div class="bb">
+      <div>
+        <div class="clbl">Qué grabar</div>
+        <div class="item"><div class="in">Descarga y reparto de material</div><p>Primeros minutos de obra: cada uno sabe lo que hace. Sin explicación, solo acción.</p></div>
+        <div class="item"><div class="in">El momento técnico difícil</div><p>Sea lo que sea — un paso de tubería, una pared de piedra. Grabar el problema Y la solución.</p></div>
+        <div class="item"><div class="in">Trabajo en paralelo</div><p>Los cuatro trabajando a la vez en distintos puntos. Planos cruzados que muestren coordinación.</p></div>
+        <div class="item"><div class="in">Detalles de oficio</div><p>Manos, herramientas, conexiones, nivel. Los primeros planos del trabajo bien hecho son el corazón visual del documental.</p></div>
+        <span class="short-tag">Short: "Así se instala un 2×1 en casa de montaña"</span>
+        <span class="short-tag">Short: el momento técnico difícil resuelto</span>
+      </div>
+      <div>
+        <div class="clbl">Voz en off / locución</div>
+        <div class="script">
+          <div class="frase">"Un 2×1 no es enchufar dos máquinas. Es calcular que el compresor exterior aguante las dos unidades interiores, que los caudales cuadren, que la longitud de tubería no penalice el rendimiento.<br><br>Y hacerlo dos veces. En una casa de [X plantas] con paredes de [piedra / madera].<br><br>Cada instalación tiene su carácter. Esta tenía el suyo."</div>
+          <div class="note">Rellenar los corchetes con los datos reales. La última frase la dice el técnico a cámara si es posible — no en off.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 5 -->
+  <div class="block">
+    <div class="bh">
+      <span class="btag t4c">Bloque 5</span>
+      <span class="btitle">La noche — el equipo fuera del trabajo</span>
+      <span class="btime">20:00 – 24:00 min</span>
+    </div>
+    <div class="bb">
+      <div>
+        <div class="clbl">Qué grabar</div>
+        <div class="item"><div class="in">Cena o bar del pueblo</div><p>3–4 planos del ambiente, alguna frase que salga sola. La bajada de tensión después del trabajo.</p></div>
+        <div class="item"><div class="in">Conversación honesta</div><p>Preguntar: "¿Qué ha sido lo más duro hoy?" con la cámara casi escondida. Las respuestas naturales valen más que cualquier entrevista preparada.</p></div>
+        <div class="item"><div class="in">El entorno de noche</div><p>Un plano nocturno del pueblo de 10 segundos vale por un minuto de narración.</p></div>
+      </div>
+      <div>
+        <div class="clbl">Voz en off / locución</div>
+        <div class="script">
+          <div class="frase">"Cuando terminas una instalación así, no celebras nada. Te sientas, comes y hablas de la siguiente.<br><br>Eso es lo que nos gusta de este trabajo."</div>
+          <div class="note">No forzar reflexiones profundas. Si salen, bien; si no, los planos del ambiente ya dicen lo suficiente.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 6 -->
+  <div class="block">
+    <div class="bh">
+      <span class="btag t5c">Bloque 6</span>
+      <span class="btitle">El resultado — las máquinas encendidas</span>
+      <span class="btime">24:00 – 27:00 min</span>
+    </div>
+    <div class="bb">
+      <div>
+        <div class="clbl">Qué grabar</div>
+        <div class="item"><div class="in">Primera puesta en marcha</div><p>El momento en que se encienden. Reacción del equipo y del cliente. Este plano no se puede perder — es el clímax visual del documental.</p></div>
+        <div class="item"><div class="in">Planos limpios del resultado</div><p>Las unidades interiores y exteriores instaladas, sin cables sueltos. El trabajo terminado, bien encuadrado.</p></div>
+        <div class="item"><div class="in">Reacción del cliente</div><p>15–20 segundos de su cara o comentario. Si no quiere aparecer, un plano de él mirando las máquinas ya funciona.</p></div>
+        <span class="short-tag">Short: "Resultado final — 2×2x1 en casa de montaña"</span>
+      </div>
+      <div>
+        <div class="clbl">Voz en off / locución</div>
+        <div class="script">
+          <div class="frase">"Dos 2×1. Cuatro unidades interiores. Todo conectado, todo funcionando.<br><br>El cliente tiene calefacción y aire para los próximos veinte años.<br><br>Nosotros tenemos tres horas de vuelta a casa."</div>
+          <div class="note">Decirla mientras la furgoneta ya arranca o sale del pueblo. Cierra el círculo narrativo sin moraleja.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 7 -->
+  <div class="block">
+    <div class="bh">
+      <span class="btag t6c">Bloque 7</span>
+      <span class="btitle">El regreso — cierre del círculo</span>
+      <span class="btime">27:00 – 30:00 min</span>
+    </div>
+    <div class="bb">
+      <div>
+        <div class="clbl">Qué grabar</div>
+        <div class="item"><div class="in">Furgoneta vacía</div><p>Contraste con la ida: el material ya no está. Ese plano solo cuenta toda la historia.</p></div>
+        <div class="item"><div class="in">Interior de vuelta</div><p>El equipo más callado, más cansado. Sin forzar conversación. El silencio del regreso es diferente al de la ida.</p></div>
+        <div class="item"><div class="in">Llegada a Granollers</div><p>Un plano de la entrada al pueblo o al taller. Cierre visual del viaje.</p></div>
+      </div>
+      <div>
+        <div class="clbl">Voz en off / locución</div>
+        <div class="script">
+          <div class="frase">"La furgoneta vuelve vacía. Eso significa que el trabajo está hecho.<br><br>Mañana, otra."</div>
+          <div class="note">"Mañana, otra." — dos palabras. No añadir nada más. Corte a negro. Sin música que suba, sin fade lento.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="stitle">Shorts derivados del documental — 6 piezas</div>
+  <div class="shorts-grid">
+    <div class="sc"><div class="sn">Short 1 · 30–45 seg</div><div class="st">El momento técnico difícil</div><p>El problema + la solución en tiempo real. Sin narración, solo audio ambiente y texto en pantalla.</p></div>
+    <div class="sc"><div class="sn">Short 2 · 45–60 seg</div><div class="st">Resultado antes/después</div><p>Espacio vacío → máquinas instaladas. La transformación visual más directa posible.</p></div>
+    <div class="sc"><div class="sn">Short 3 · 30 seg</div><div class="st">La furgoneta ida vs. vuelta</div><p>Cargada al salir, vacía al volver. Dos planos, una frase. Alto potencial viral.</p></div>
+    <div class="sc"><div class="sn">Short 4 · 45 seg</div><div class="st">Primera puesta en marcha</div><p>El momento en que se encienden las máquinas. El clímax emocional del viaje.</p></div>
+    <div class="sc"><div class="sn">Short 5 · 60 seg</div><div class="st">"¿Qué es un 2×1?"</div><p>Explicación técnica en obra. El técnico lo explica brevemente mientras lo instala.</p></div>
+    <div class="sc"><div class="sn">Short 6 · 30 seg</div><div class="st">El paisaje que nadie espera</div><p>Un instalador de climatización en un pueblo de montaña casi en Francia. El contraste visual ya es el contenido.</p></div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="stitle">Lista de planos imprescindibles — no salgas sin estos</div>
+
+  <div class="checklist">
+    <div class="chtitle">Antes de salir</div>
+    <div class="chitem"><div class="chbox"></div><p>Furgoneta cargada (exterior + interior con material)<span class="moment">Noche anterior o madrugada</span></p></div>
+    <div class="chitem"><div class="chbox"></div><p>GPS o mapa con destino francés<span class="moment">Antes de arrancar</span></p></div>
+    <div class="chitem"><div class="chbox"></div><p>Los cuatro en el coche — plano grupal<span class="moment">Salida</span></p></div>
+  </div>
+
+  <div class="checklist">
+    <div class="chtitle">Durante el viaje</div>
+    <div class="chitem"><div class="chbox"></div><p>Interior furgoneta — conversación natural<span class="moment">Carretera</span></p></div>
+    <div class="chitem"><div class="chbox"></div><p>Paisaje cambiando por la ventana (time-lapse si es posible)<span class="moment">Toda la ruta</span></p></div>
+    <div class="chitem"><div class="chbox"></div><p>Parada: gasolinera, café o similar<span class="moment">A mitad de camino</span></p></div>
+    <div class="chitem"><div class="chbox"></div><p>Primera vez que se ve el pueblo o la casa<span class="moment">Llegada</span></p></div>
+  </div>
+
+  <div class="checklist">
+    <div class="chtitle">Durante la instalación</div>
+    <div class="chitem"><div class="chbox"></div><p>Descarga de material<span class="moment">Inicio obra</span></p></div>
+    <div class="chitem"><div class="chbox"></div><p>Reconocimiento del espacio — los técnicos mirando y decidiendo<span class="moment">Primeros 10 min</span></p></div>
+    <div class="chitem"><div class="chbox"></div><p>El momento técnico más difícil del día<span class="moment">Durante la obra</span></p></div>
+    <div class="chitem"><div class="chbox"></div><p>Primerísimos planos de manos, herramientas, conexiones<span class="moment">Durante la obra</span></p></div>
+    <div class="chitem"><div class="chbox"></div><p>Los cuatro trabajando a la vez — plano amplio<span class="moment">Momento álgido</span></p></div>
+    <div class="chitem"><div class="chbox"></div><p>Primera puesta en marcha — reacción del equipo y cliente<span class="moment">Final de obra — NO OLVIDAR</span></p></div>
+    <div class="chitem"><div class="chbox"></div><p>Resultado final limpio: unidades interiores y exterior<span class="moment">Obra terminada</span></p></div>
+  </div>
+
+  <div class="checklist">
+    <div class="chtitle">Noche y regreso</div>
+    <div class="chitem"><div class="chbox"></div><p>Cena o ambiente del pueblo<span class="moment">Noche</span></p></div>
+    <div class="chitem"><div class="chbox"></div><p>Pregunta informal: "¿Lo más duro hoy?"<span class="moment">Noche, cámara discreta</span></p></div>
+    <div class="chitem"><div class="chbox"></div><p>Furgoneta vacía al día siguiente<span class="moment">Mañana, antes de salir</span></p></div>
+    <div class="chitem"><div class="chbox"></div><p>Interior de vuelta — equipo más callado<span class="moment">Regreso</span></p></div>
+    <div class="chitem"><div class="chbox"></div><p>Llegada a Granollers<span class="moment">Final del viaje</span></p></div>
+  </div>
+
+  <div class="footer">
+    <span>SIT Granollers · Documental YouTube + Shorts</span>
+    <span>20–30 min · 4 personas · 2×2x1 · Francia</span>
+  </div>
+
+</div>
+</body>
+</html>
